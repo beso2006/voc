@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة طريق المفردات | تربية خاصة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#FFB5C8;--lav:#C8B5FF;--mint:#B5FFD9;--peach:#FFD9B5;--sky:#B5E8FF;
+  --coral:#FF8FA3;--purple:#8B5CF6;--green:#10B981;--orange:#F59E0B;
+  --blue:#3B82F6;--dark:#1E1B4B;--mid:#4C4580;--light:#F5F3FF;
+  --shadow:0 8px 32px rgba(139,92,246,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#FFF0F8 0%,#F0EEFF 50%,#EEFFF7 100%);min-height:100vh;overflow-x:hidden}
+
+/* HERO */
+.hero{text-align:center;padding:44px 20px 28px;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 50%,rgba(200,181,255,.25) 0%,transparent 60%),radial-gradient(ellipse at 75% 30%,rgba(255,181,200,.25) 0%,transparent 60%);pointer-events:none}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--rose),var(--lav));color:#fff;padding:5px 18px;border-radius:50px;font-size:13px;font-weight:700;margin-bottom:14px;letter-spacing:1px}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(26px,5.5vw,48px);font-weight:800;color:var(--dark);line-height:1.15;margin-bottom:10px}
+.hero h1 span{color:var(--purple)}
+.hero p{font-size:15px;color:var(--mid);max-width:520px;margin:0 auto 20px;line-height:1.7}
+.stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:#fff;border-radius:50px;padding:7px 16px;font-size:13px;font-weight:700;color:var(--dark);box-shadow:var(--shadow);display:flex;align-items:center;gap:5px}
+.prog-wrap{max-width:440px;margin:0 auto;background:rgba(255,255,255,.65);border-radius:50px;padding:10px 18px;box-shadow:var(--shadow)}
+.prog-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--mid);margin-bottom:5px;font-weight:700}
+.prog-bar{height:9px;background:#EDE8FF;border-radius:50px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--coral));border-radius:50px;transition:width .7s cubic-bezier(.4,0,.2,1);width:0}
+
+/* ROADMAP */
+.roadmap{max-width:920px;margin:36px auto;padding:0 18px 60px;position:relative}
+.roadmap::before{content:'';position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:4px;background:repeating-linear-gradient(to bottom,var(--lav) 0,var(--rose) 48px,var(--mint) 96px,var(--peach) 144px,var(--sky) 192px,var(--lav) 240px);border-radius:4px;z-index:0}
+.station{position:relative;z-index:1;margin-bottom:44px;display:flex;justify-content:center}
+.station:nth-child(odd){justify-content:flex-end}
+.station:nth-child(even){justify-content:flex-start}
+.s-inner{width:calc(50% - 38px);position:relative}
+.dot{position:absolute;top:26px;width:18px;height:18px;border-radius:50%;border:4px solid #fff;z-index:2}
+.station:nth-child(odd) .dot{left:-50px;background:var(--coral);box-shadow:0 0 0 3px var(--purple)}
+.station:nth-child(even) .dot{right:-50px;background:var(--purple);box-shadow:0 0 0 3px var(--coral)}
+.s-num{font-family:'Poppins',sans-serif;font-size:10px;font-weight:700;color:var(--purple);margin-bottom:5px;letter-spacing:1px;text-transform:uppercase}
+
+/* FLIP CARD */
+.flip-wrap{perspective:1000px;height:210px;margin-bottom:14px;cursor:pointer}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.f-front,.f-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 36px rgba(139,92,246,.16)}
+.f-front{background:#fff;overflow:hidden}
+.f-front::before{content:'';position:absolute;inset:0;border-radius:16px;padding:2.5px;background:linear-gradient(135deg,var(--rose),var(--lav),var(--mint));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.f-back{transform:rotateY(180deg);color:#fff}
+.c0 .f-back{background:linear-gradient(135deg,#FF8FA3,#8B5CF6)}
+.c1 .f-back{background:linear-gradient(135deg,#3B82F6,#10B981)}
+.c2 .f-back{background:linear-gradient(135deg,#F59E0B,#EF4444)}
+.c3 .f-back{background:linear-gradient(135deg,#8B5CF6,#3B82F6)}
+.c4 .f-back{background:linear-gradient(135deg,#10B981,#8B5CF6)}
+.c5 .f-back{background:linear-gradient(135deg,#EC4899,#F59E0B)}
+.c6 .f-back{background:linear-gradient(135deg,#6366F1,#10B981)}
+.c7 .f-back{background:linear-gradient(135deg,#EF4444,#3B82F6)}
+.c8 .f-back{background:linear-gradient(135deg,#F59E0B,#8B5CF6)}
+.c9 .f-back{background:linear-gradient(135deg,#10B981,#EC4899)}
+.word-en{font-family:'Poppins',sans-serif;font-size:clamp(20px,4vw,30px);font-weight:800;color:var(--dark);margin-bottom:6px;line-height:1.1}
+.word-cat{font-size:11px;color:#9B95BE;font-weight:700;letter-spacing:1px;background:#F5F3FF;padding:2px 10px;border-radius:50px;margin-bottom:6px}
+.flip-hint{font-size:11px;color:#C4BEDF;margin-top:8px}
+.word-ar{font-size:20px;font-weight:900;margin-bottom:10px;line-height:1.4}
+.word-ex{font-size:12px;font-family:'Poppins',sans-serif;line-height:1.6;opacity:.92;font-style:italic;border-top:1px solid rgba(255,255,255,.3);padding-top:9px;margin-top:2px}
+
+/* MCQ BOX */
+.mcq-box{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 20px rgba(139,92,246,.09);border:2px solid #F0EEFF}
+.mcq-label{font-size:11px;font-weight:700;color:var(--purple);margin-bottom:7px;letter-spacing:.5px}
+.mcq-q{font-family:'Poppins',sans-serif;font-size:13px;color:var(--dark);margin-bottom:11px;line-height:1.65;font-weight:500}
+.mcq-q .hi{color:var(--purple);font-weight:700;font-style:italic}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+.opt-btn{border:2px solid #EDE8FF;border-radius:10px;padding:7px 10px;font-size:12.5px;font-family:'Poppins',sans-serif;background:#fff;color:var(--dark);cursor:pointer;transition:all .2s;text-align:center;font-weight:500;line-height:1.3}
+.opt-btn:hover:not(:disabled){border-color:var(--purple);background:#F5F3FF;transform:translateY(-1px)}
+.opt-btn.correct{border-color:var(--green)!important;background:#ECFDF5!important;color:#065F46!important;font-weight:700}
+.opt-btn.wrong{border-color:var(--coral)!important;background:#FFF1F2!important;color:#9F1239!important}
+.opt-btn:disabled{cursor:default}
+.feedback{margin-top:7px;font-size:13px;font-weight:700;min-height:18px;font-family:'Tajawal',sans-serif}
+.feedback.ok{color:#065F46}
+.feedback.err{color:#9F1239}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:9999;animation:cffall 1.4s ease-out forwards}
+@keyframes cffall{0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}100%{opacity:0;transform:translateY(380px) rotate(720deg) scale(.3)}}
+
+/* FINAL QUIZ */
+.fq-section{max-width:920px;margin:0 auto 60px;padding:0 18px}
+.sec-hdr{text-align:center;margin-bottom:28px}
+.sec-hdr h2{font-family:'Poppins',sans-serif;font-size:clamp(20px,4vw,30px);font-weight:800;color:var(--dark);margin-bottom:6px}
+.sec-hdr p{color:var(--mid);font-size:14px}
+.scoreboard{background:linear-gradient(135deg,var(--dark),#3730A3);border-radius:22px;padding:28px;text-align:center;margin-bottom:28px;color:#fff;box-shadow:0 18px 50px rgba(30,27,75,.3)}
+.score-num{font-family:'Poppins',sans-serif;font-size:clamp(44px,9vw,68px);font-weight:800;color:#FDE68A;line-height:1;margin-bottom:6px}
+.score-sub{font-size:14px;opacity:.8}
+.score-stars{font-size:28px;margin:10px 0}
+.fq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.fq-card{background:#fff;border-radius:18px;padding:20px;box-shadow:var(--shadow);border:2px solid #F5F3FF;transition:transform .2s,box-shadow .2s;opacity:0;transform:translateY(24px)}
+.fq-card.visible{opacity:1;transform:translateY(0);transition:opacity .55s ease,transform .55s ease,box-shadow .2s}
+.fq-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(139,92,246,.22)}
+.fq-num{font-family:'Poppins',sans-serif;font-size:10px;font-weight:700;color:var(--purple);margin-bottom:3px;letter-spacing:1px;text-transform:uppercase}
+.fq-q{font-family:'Poppins',sans-serif;font-size:13px;color:var(--dark);margin-bottom:11px;line-height:1.65;font-weight:500}
+.fq-q .hi{color:var(--purple);font-weight:700;font-style:italic}
+
+/* ANIM */
+.station{opacity:0;transform:translateY(24px)}
+.station.visible{opacity:1;transform:translateY(0);transition:opacity .55s ease,transform .55s ease}
+@keyframes bounce2{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+.trophy{animation:bounce2 2s ease-in-out infinite;display:inline-block}
+.floaters{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.fem{position:absolute;font-size:22px;opacity:.06;animation:fdrift linear infinite}
+@keyframes fdrift{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-80px) rotate(360deg)}}
+@media(max-width:620px){
+  .roadmap::before{left:18px}
+  .station,.station:nth-child(odd),.station:nth-child(even){justify-content:flex-end}
+  .s-inner{width:calc(100% - 44px)}
+  .station:nth-child(odd) .dot,.station:nth-child(even) .dot{left:auto;right:calc(100% + 14px)}
+  .opts{grid-template-columns:1fr}
+  .flip-wrap{height:190px}
+}
+</style>
+</head>
+<body>
+
+<div class="floaters" aria-hidden="true">
+  <span class="fem" style="left:4%;animation-duration:22s;animation-delay:0s">📚</span>
+  <span class="fem" style="left:18%;animation-duration:28s;animation-delay:4s">⭐</span>
+  <span class="fem" style="left:38%;animation-duration:19s;animation-delay:8s">🎓</span>
+  <span class="fem" style="left:58%;animation-duration:24s;animation-delay:2s">💡</span>
+  <span class="fem" style="left:76%;animation-duration:31s;animation-delay:6s">🌟</span>
+  <span class="fem" style="left:91%;animation-duration:17s;animation-delay:11s">📖</span>
+</div>
+
+<header class="hero">
+  <div class="badge">🎓 تربية خاصة | طفولة مبكرة — جامعة القاهرة</div>
+  <h1>خريطة طريق <span>المفردات الأكاديمية</span></h1>
+  <p>٥٠ كلمة مستخرجة من الكتاب — مصطلحات قد تواجهيها في الامتحان وتحتاجين لفهمها جيداً</p>
+  <div class="stats">
+    <div class="chip">📝 <span>50 كلمة</span></div>
+    <div class="chip">🏆 <span id="cc">0</span> صحيحة</div>
+    <div class="chip">🎯 مستوى B1–B2</div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-lbl"><span>تقدّمك</span><span id="ppct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="pfill"></div></div>
+  </div>
+</header>
+
+<main class="roadmap" id="roadmap"></main>
+
+<section class="fq-section">
+  <div class="sec-hdr">
+    <h2>🏁 الاختبار النهائي الشامل — 50 سؤال</h2>
+    <p>اختاري الإجابة الصحيحة لتثبيت حفظ جميع المصطلحات</p>
+  </div>
+  <div class="scoreboard">
+    <div class="trophy">🏆</div>
+    <div class="score-num"><span id="fs">0</span>/<span id="ft">50</span></div>
+    <div class="score-sub">نقاطك في الاختبار النهائي</div>
+    <div class="score-stars" id="fstars">⭐⭐⭐⭐⭐</div>
+  </div>
+  <div class="fq-grid" id="fqgrid"></div>
+</section>
+
+<script>
+// ================================================================
+// 50 WORDS — extracted from all 4 parts of the book
+// Each has 4 MCQ options, correct answer index (0-based)
+// Context tied to Special Education / Early Childhood / Academic
+// ================================================================
+const vocab = [
+  // ── PART 1 & 2 : GRAMMAR TERMS ──────────────────────────────
+  {
+    word:"Stative Verb",cat:"Grammar | قواعد",
+    ar:"فعل الحالة",
+    ex:"'Know', 'believe', and 'love' are stative verbs — they describe states, not actions, so they cannot be used in continuous tenses.",
+    q:"Which sentence is CORRECT?",hi:"",
+    opts:["I am knowing the answer.","She is believing in herself.","He knows the answer already.","They are loving their teacher."],ans:2,
+    exp:"'Know' is a stative verb — it describes a mental state, not an action, so it cannot be used in the continuous form."
+  },
+  {
+    word:"Dynamic Verb",cat:"Grammar | قواعد",
+    ar:"فعل الحركة / الفعل النشيط",
+    ex:"Dynamic verbs describe actions and can be used in continuous tenses, unlike stative verbs. Examples: run, write, teach.",
+    q:"Which type of verb CAN be used in the present continuous?",hi:"",
+    opts:["Stative verb","Dynamic verb","Modal verb","Auxiliary verb"],ans:1,
+    exp:"Dynamic verbs describe actions (run, teach, play) and CAN be used in continuous tenses — unlike stative verbs."
+  },
+  {
+    word:"Modal Verb",cat:"Grammar | قواعد",
+    ar:"الفعل الناقص / المساعد الوجداني",
+    ex:"Modal verbs like 'can', 'should', 'must', and 'might' add meaning of ability, necessity, or possibility. Special education teachers use 'should' when giving advice to parents.",
+    q:"What do modal verbs express?",hi:"",
+    opts:["Past actions only","Ability, necessity, or possibility","Questions only","Continuous actions"],ans:1,
+    exp:"Modal verbs (can, should, must, might…) add meaning related to ability, necessity, permission, or logical possibility."
+  },
+  {
+    word:"Passive Voice",cat:"Grammar | قواعد",
+    ar:"المبني للمجهول",
+    ex:"The passive voice is used when the action is more important than the agent. Example: 'The child was assessed by a specialist.'",
+    q:"In which situation do we typically use the passive voice?",hi:"",
+    opts:["When the agent is very important","When the action matters more than the agent","Only in questions","Only in negative sentences"],ans:1,
+    exp:"The passive voice is used when the action itself is more important than who performed it, or when the agent is unknown."
+  },
+  {
+    word:"Defining Clause",cat:"Grammar | قواعد",
+    ar:"الجملة الوصفية التعريفية",
+    ex:"A defining relative clause identifies exactly which person or thing we mean. Example: 'The student who has dyslexia needs extra support.'",
+    q:"A defining relative clause gives information that is:",hi:"",
+    opts:["Extra and optional","Essential to identify the noun","Separated by commas","Only about animals"],ans:1,
+    exp:"A defining clause is essential — without it, we wouldn't know which specific noun is being referred to."
+  },
+  {
+    word:"Non-defining Clause",cat:"Grammar | قواعد",
+    ar:"الجملة الوصفية غير التعريفية",
+    ex:"Non-defining clauses add extra information and are separated by commas. Example: 'Dr. Sara, who specialises in autism, works at our school.'",
+    q:"Non-defining relative clauses are always surrounded by:",hi:"",
+    opts:["Quotation marks","Brackets","Commas","Hyphens"],ans:2,
+    exp:"Non-defining clauses add extra (non-essential) information and are always separated from the rest of the sentence by commas."
+  },
+  {
+    word:"Coordinating Conjunction",cat:"Writing | كتابة",
+    ar:"حرف العطف التنسيقي",
+    ex:"Words like 'and', 'but', 'or', and 'so' are coordinating conjunctions. They join two independent clauses in academic essays.",
+    q:"Which of these is a coordinating conjunction?",hi:"",
+    opts:["Because","Although","But","When"],ans:2,
+    exp:"'But' is a coordinating conjunction (FANBOYS: For, And, Nor, But, Or, Yet, So). 'Because' and 'although' are subordinating conjunctions."
+  },
+  {
+    word:"Subordinate Clause",cat:"Grammar | قواعد",
+    ar:"الجملة التابعة / الفرعية",
+    ex:"A subordinate clause cannot stand alone as a sentence. It begins with words like 'because', 'when', 'since', or 'although'.",
+    q:"Which sentence contains a subordinate clause?",hi:"",
+    opts:["She studies hard.","He is a teacher.","Because she studies hard, she passes.","They arrived late."],ans:2,
+    exp:"'Because she studies hard' is a subordinate clause — it depends on the main clause and cannot stand alone."
+  },
+  {
+    word:"Conditional",cat:"Grammar | قواعد",
+    ar:"الجملة الشرطية",
+    ex:"Conditionals express cause and effect or hypothetical situations. Example: 'If a child receives early intervention, outcomes improve significantly.'",
+    q:"'If she had studied harder, she would have passed' — which conditional is this?",hi:"",
+    opts:["Zero conditional","First conditional","Second conditional","Third conditional"],ans:3,
+    exp:"The third conditional uses 'if + past perfect, would + have + past participle' to talk about unreal past situations."
+  },
+  {
+    word:"Auxiliary Verb",cat:"Grammar | قواعد",
+    ar:"الفعل المساعد",
+    ex:"Auxiliary verbs (have, be, do) help form different tenses and voices. Example: 'The report has been submitted to the special education committee.'",
+    q:"Which of these is an auxiliary verb?",hi:"",
+    opts:["Run","Beautiful","Have","Quickly"],ans:2,
+    exp:"'Have' is an auxiliary verb used to form perfect tenses (e.g., 'I have written the report')."
+  },
+  {
+    word:"Phrasal Verb",cat:"Grammar | قواعد",
+    ar:"الفعل المركب",
+    ex:"Phrasal verbs combine a main verb with a preposition or adverb. Example: 'The teacher asked the student to hand in the assignment.'",
+    q:"What is a phrasal verb?",hi:"",
+    opts:["A verb used only in questions","A verb + preposition/adverb combination with a new meaning","A very long verb","A verb used only in passive sentences"],ans:1,
+    exp:"A phrasal verb is a combination of a main verb and a particle (preposition or adverb) that together create a new meaning."
+  },
+  {
+    word:"Separable Phrasal Verb",cat:"Grammar | قواعد",
+    ar:"الفعل المركب القابل للفصل",
+    ex:"In a separable phrasal verb, the object can come between the verb and the particle. Example: 'Turn the light on' or 'Turn on the light.'",
+    q:"Which phrasal verb is SEPARABLE?",hi:"",
+    opts:["Look after","Get on (a bus)","Turn on","Grow up"],ans:2,
+    exp:"'Turn on' is separable — you can say 'Turn on the light' OR 'Turn the light on.' 'Look after' is inseparable."
+  },
+  {
+    word:"Comparative Adjective",cat:"Grammar | قواعد",
+    ar:"صفة المقارنة",
+    ex:"Comparative adjectives compare two people or things. Example: 'Children with early intervention show more significant progress than those without support.'",
+    q:"Which is the correct comparative form of 'intelligent'?",hi:"",
+    opts:["Intelligenter","Most intelligent","More intelligent","Intelligentest"],ans:2,
+    exp:"Long adjectives (2+ syllables) use 'more + adjective' for comparatives. 'More intelligent' is correct."
+  },
+  {
+    word:"Superlative Adjective",cat:"Grammar | قواعد",
+    ar:"صفة التفضيل القصوى",
+    ex:"Superlative adjectives show the highest or lowest degree. Example: 'She is the most dedicated special education teacher in the school.'",
+    q:"Which is the correct superlative form of 'good'?",hi:"",
+    opts:["Goodest","More good","The most good","The best"],ans:3,
+    exp:"'Good' is an irregular adjective: good → better → the best. It does not follow regular comparative/superlative rules."
+  },
+  {
+    word:"Adverb of Frequency",cat:"Grammar | قواعد",
+    ar:"ظرف التكرار",
+    ex:"Adverbs of frequency (always, usually, often, sometimes, rarely, never) describe how often something happens. Example: 'The student rarely completes homework on time.'",
+    q:"Where does an adverb of frequency usually appear in a sentence?",hi:"",
+    opts:["At the very beginning","After the subject, before the main verb","After the object","Only at the end"],ans:1,
+    exp:"Adverbs of frequency typically appear between the subject and the main verb: 'She always arrives early.'"
+  },
+  // ── READING COMPREHENSION SECTION ────────────────────────────
+  {
+    word:"Comprehension",cat:"Reading | قراءة",
+    ar:"الاستيعاب / الفهم القرائي",
+    ex:"Reading comprehension is the ability to process text, understand its meaning, and integrate it with prior knowledge — a fundamental skill in special education.",
+    q:"Reading comprehension is best defined as:",hi:"",
+    opts:["The ability to read words fast","The ability to understand and extract meaning from text","The ability to spell correctly","The ability to write long sentences"],ans:1,
+    exp:"Comprehension means understanding and integrating the meaning of a text — not just recognising the words."
+  },
+  {
+    word:"Inference",cat:"Reading | قراءة",
+    ar:"الاستنتاج",
+    ex:"Making inferences means drawing conclusions from information that is not directly stated in the text. Students with learning disabilities often need explicit instruction in this skill.",
+    q:"To make an inference means to:",hi:"",
+    opts:["Copy the text word by word","Conclude something not directly stated, using clues","Memorise the passage","Read the text aloud"],ans:1,
+    exp:"An inference is a logical conclusion drawn from clues in the text — the answer is implied, not directly stated."
+  },
+  {
+    word:"Prior Knowledge",cat:"Reading | قراءة",
+    ar:"المعرفة السابقة",
+    ex:"Prior knowledge is what the reader already knows before reading a text. Teachers activate prior knowledge to help children connect new information to existing understanding.",
+    q:"Activating prior knowledge before reading means:",hi:"",
+    opts:["Reading the text twice","Using what students already know to understand new content","Guessing randomly","Skipping the introduction"],ans:1,
+    exp:"Prior knowledge provides a mental framework that helps readers connect new information to what they already know."
+  },
+  {
+    word:"Predicting",cat:"Reading Strategy | استراتيجية",
+    ar:"التنبؤ / التوقع",
+    ex:"Predicting is a comprehension strategy where students anticipate what a text will be about using titles, pictures, and prior knowledge.",
+    q:"When a student predicts before reading, they:",hi:"",
+    opts:["Summarise what they read","Guess what the text will be about based on clues","Copy key sentences","Ignore illustrations"],ans:1,
+    exp:"Predicting sets up expectations before reading, using prior knowledge and text clues (title, pictures, headings)."
+  },
+  {
+    word:"Summarizing",cat:"Reading Strategy | استراتيجية",
+    ar:"التلخيص",
+    ex:"Summarizing requires identifying the most important ideas and expressing them in one's own words — a key academic skill assessed in reading exams.",
+    q:"What does summarizing a text require?",hi:"",
+    opts:["Copying the full text","Identifying main ideas and rewriting them in your own words","Ignoring minor details but keeping every sentence","Translating the text"],ans:1,
+    exp:"Summarizing means selecting the most important ideas and restating them concisely in your own words."
+  },
+  {
+    word:"Visualizing",cat:"Reading Strategy | استراتيجية",
+    ar:"التصوّر الذهني / التخيّل",
+    ex:"Visualizing is a proven strategy: students who form mental images while reading have better recall than those who do not (Pressley, 1977).",
+    q:"Research shows that students who visualize while reading have:",hi:"",
+    opts:["Worse recall","Better recall","The same recall","No improvement in speed"],ans:1,
+    exp:"Studies (Pressley, 1977) show that creating mental images while reading significantly improves a student's recall of the text."
+  },
+  {
+    word:"Proficient",cat:"Academic | أكاديمي",
+    ar:"ماهر / متقن",
+    ex:"Proficient reading depends on the ability to recognize words quickly and effortlessly, freeing cognitive resources for comprehension.",
+    q:"A proficient reader can:",hi:"",
+    opts:["Read only simple texts","Recognize words quickly and focus cognitive resources on meaning","Read only in one language","Skip difficult words easily"],ans:1,
+    exp:"A proficient reader decodes words automatically, which frees mental capacity for higher-level comprehension tasks."
+  },
+  {
+    word:"Cognitive Skills",cat:"Psychology | علم النفس",
+    ar:"المهارات المعرفية / الإدراكية",
+    ex:"Cognitive skills such as visual processing, processing speed, logic and reasoning all affect a student's ability to comprehend text.",
+    q:"Which of the following is a cognitive skill that affects reading comprehension?",hi:"",
+    opts:["Physical strength","Visual processing speed","Emotional regulation only","Drawing ability"],ans:1,
+    exp:"Cognitive skills — visual processing, processing speed, logic, and reasoning — directly influence how well a student understands text."
+  },
+  {
+    word:"Fluency",cat:"Academic | أكاديمي",
+    ar:"الطلاقة",
+    ex:"Language fluency is essential for comprehension. When students lack reading fluency, they spend too much cognitive capacity decoding individual words.",
+    q:"What happens when a student lacks reading fluency?",hi:"",
+    opts:["They understand more","They use too much capacity on decoding and less on meaning","They become better writers","Their vocabulary automatically improves"],ans:1,
+    exp:"Without fluency, students must concentrate heavily on decoding words, leaving little cognitive capacity for understanding meaning."
+  },
+  {
+    word:"Vocabulary",cat:"Academic | أكاديمي",
+    ar:"المفردات",
+    ex:"Vocabulary knowledge is fundamental to reading comprehension. You must understand individual words AND how they function together in a text.",
+    q:"According to the book, reading comprehension involves:",hi:"",
+    opts:["Vocabulary knowledge alone","Vocabulary knowledge AND text comprehension together","Only grammar knowledge","Only background knowledge"],ans:1,
+    exp:"The book states that reading comprehension involves BOTH vocabulary knowledge AND text comprehension — not one alone."
+  },
+  {
+    word:"Context Clues",cat:"Reading Strategy | استراتيجية",
+    ar:"الدلالات السياقية",
+    ex:"Context clues are surrounding words and sentences that help readers determine the meaning of an unknown word without using a dictionary.",
+    q:"Context clues help a reader to:",hi:"",
+    opts:["Write faster","Guess the meaning of unknown words from surrounding text","Memorise more vocabulary","Skip difficult passages"],ans:1,
+    exp:"Context clues — nearby words, synonyms, antonyms, examples — help readers infer the meaning of unfamiliar words."
+  },
+  {
+    word:"Expository Reading",cat:"Academic | أكاديمي",
+    ar:"القراءة التوضيحية / المعلوماتية",
+    ex:"Expository reading refers to informational texts like textbooks and reports — as opposed to narrative (story) texts. Special education students often find expository texts more challenging.",
+    q:"Expository reading involves:",hi:"",
+    opts:["Reading fiction stories","Reading informational and factual texts (reports, textbooks)","Reading poetry only","Reading dialogue"],ans:1,
+    exp:"Expository (informational) reading covers factual content — textbooks, reports, academic articles — unlike narrative texts."
+  },
+  {
+    word:"Sequencing",cat:"Reading Skill | مهارة",
+    ar:"الترتيب / التسلسل",
+    ex:"Sequencing is a comprehension skill that involves understanding the order of events in a text. It is particularly important for students with learning disabilities.",
+    q:"Sequencing as a comprehension skill means:",hi:"",
+    opts:["Reading backwards","Understanding the correct order of events in a text","Skipping paragraphs","Reading only the first sentence"],ans:1,
+    exp:"Sequencing means identifying and understanding the logical or chronological order of events, steps, or ideas in a text."
+  },
+  {
+    word:"Inferencing",cat:"Reading Skill | مهارة",
+    ar:"الاستدلال / القياس",
+    ex:"Inferencing is listed in the book as one of the key comprehension skills that can be taught and applied to all reading situations.",
+    q:"Inferencing is best described as:",hi:"",
+    opts:["Reading every word carefully","Drawing meaning beyond what is explicitly stated","Writing a summary","Memorising key facts"],ans:1,
+    exp:"Inferencing means reading between the lines — drawing conclusions that the author implies but does not directly state."
+  },
+  {
+    word:"Self-questioning",cat:"Reading Skill | مهارة",
+    ar:"التساؤل الذاتي",
+    ex:"Self-questioning is a metacognitive strategy where students ask themselves questions about the text as they read — improving engagement and understanding.",
+    q:"Why is self-questioning a useful reading strategy?",hi:"",
+    opts:["It slows down reading","It helps students stay engaged and check their understanding","It replaces the need to take notes","It makes reading easier automatically"],ans:1,
+    exp:"Self-questioning keeps readers actively engaged, helps monitor comprehension, and deepens understanding of the text."
+  },
+  {
+    word:"Antecedent",cat:"Academic | أكاديمي",
+    ar:"المرجع (الاسم الذي يحل محله الضمير)",
+    ex:"The book defines understanding antecedents — the noun a pronoun refers back to — as a fundamental skill in efficient reading comprehension.",
+    q:"An antecedent is:",hi:"",
+    opts:["A type of adjective","The noun that a pronoun refers back to","A form of punctuation","A type of tense"],ans:1,
+    exp:"An antecedent is the noun or noun phrase that a pronoun replaces or refers to in a sentence."
+  },
+  {
+    word:"Discourse",cat:"Academic | أكاديمي",
+    ar:"الخطاب / التحليل النصي الكلي",
+    ex:"The book mentions 'discourse-semantics' — the ability to understand the writer's purpose and draw inferences at the level of the whole text, not just individual sentences.",
+    q:"Discourse-level comprehension means understanding:",hi:"",
+    opts:["Individual sentences only","The overall meaning, purpose and structure of the entire text","Only the vocabulary","Only the grammar rules"],ans:1,
+    exp:"Discourse-level comprehension goes beyond individual sentences — it means grasping the overall meaning, writer's intent, and text structure."
+  },
+  // ── WRITING SECTION ──────────────────────────────────────────
+  {
+    word:"Thesis Statement",cat:"Writing | كتابة",
+    ar:"الجملة الأطروحية / بيان الموضوع الرئيسي",
+    ex:"A thesis statement presents the main argument of an academic essay. Example: 'This essay will discuss two key challenges faced by special education students.'",
+    q:"What is the main purpose of a thesis statement?",hi:"",
+    opts:["To summarise the conclusion","To introduce the title","To state the main argument or purpose of the essay","To list all references"],ans:2,
+    exp:"The thesis statement announces the central argument or purpose of the essay — it guides the reader on what to expect."
+  },
+  {
+    word:"Paragraph Leader",cat:"Writing | كتابة",
+    ar:"جملة الموضوع / مطلع الفقرة",
+    ex:"Each body paragraph in an academic essay begins with a paragraph leader (topic sentence) that announces the paragraph's main idea.",
+    q:"A paragraph leader (topic sentence) does what?",hi:"",
+    opts:["Concludes the essay","Summarises all paragraphs","Announces the main idea of one specific paragraph","Introduces quotations"],ans:2,
+    exp:"The paragraph leader (topic sentence) opens a body paragraph and states its single main idea, guiding everything that follows."
+  },
+  {
+    word:"Semi-colon",cat:"Punctuation | ترقيم",
+    ar:"الفاصلة المنقوطة",
+    ex:"A semi-colon joins two related independent clauses. Example: 'The student has a learning disability; however, she excels in mathematics.'",
+    q:"A semi-colon is used to:",hi:"",
+    opts:["End a question","Separate items in a very long list only","Join two related independent clauses","Start a new paragraph"],ans:2,
+    exp:"A semi-colon connects two independent clauses that are closely related in meaning — stronger than a comma, weaker than a full stop."
+  },
+  {
+    word:"Colon",cat:"Punctuation | ترقيم",
+    ar:"النقطتان المتعامدتان",
+    ex:"A colon introduces a list, an explanation, or a definition. Example: 'The IEP includes three main components: goals, accommodations, and assessment methods.'",
+    q:"When do we use a colon in academic writing?",hi:"",
+    opts:["To end a sentence","To introduce a list or explanation","To join two verbs","To show possession"],ans:1,
+    exp:"A colon introduces what follows — a list, definition, explanation, or elaboration of what was just stated."
+  },
+  {
+    word:"Transition",cat:"Writing | كتابة",
+    ar:"أدوات الانتقال والربط",
+    ex:"Transitions like 'however', 'therefore', and 'in addition' connect ideas between sentences and paragraphs in academic essays.",
+    q:"The word 'however' in academic writing is best described as a:",hi:"",
+    opts:["Modal verb","Transition (linking word)","Preposition","Relative pronoun"],ans:1,
+    exp:"'However' is a transition — a linking word that connects ideas between sentences, here expressing contrast."
+  },
+  {
+    word:"Background (Introduction)",cat:"Writing | كتابة",
+    ar:"الخلفية العامة (المقدمة)",
+    ex:"The background section of an essay introduction provides general context before the thesis statement. It orients the reader to the topic.",
+    q:"In essay organisation, what does the 'background' section do?",hi:"",
+    opts:["States the thesis","Provides general context before the main argument","Summarises the conclusion","Lists all sources"],ans:1,
+    exp:"The background (in the introduction) gives general contextual information to orient the reader before the thesis statement is presented."
+  },
+  {
+    word:"Compound Adjective",cat:"Grammar | قواعد",
+    ar:"الصفة المركبة",
+    ex:"A compound adjective consists of two or more words. Example: 'She uses evidence-based strategies in her special education classroom.' (hyphenated before the noun)",
+    q:"When should a compound adjective be hyphenated?",hi:"",
+    opts:["Always","Never","When it comes before the noun it modifies","When it comes after the noun"],ans:2,
+    exp:"A compound adjective is hyphenated when it precedes the noun (e.g., 'evidence-based practice') but NOT when it follows the noun."
+  },
+  {
+    word:"Determiner",cat:"Grammar | قواعد",
+    ar:"المحدِّد / أداة التعريف",
+    ex:"Determiners (the, a, this, those, my, every) come before nouns and specify which one is meant. They answer: which one? how many? whose?",
+    q:"Which of these is a determiner?",hi:"",
+    opts:["Quickly","Beautiful","Every","Running"],ans:2,
+    exp:"'Every' is a determiner — it modifies a noun (every student) and answers 'which one?'. Articles (a, an, the) are also determiners."
+  },
+  // ── SPECIAL EDUCATION & ACADEMIC VOCAB ───────────────────────
+  {
+    word:"Exceptional Learners",cat:"Special Ed | تربية خاصة",
+    ar:"المتعلمون الاستثنائيون",
+    ex:"The textbook cites 'Exceptional Learners: Introduction to Special Education' — a reference to students with disabilities AND gifted students who differ from the norm.",
+    q:"The term 'exceptional learners' refers to:",hi:"",
+    opts:["Only gifted and talented students","Only students with physical disabilities","Students who differ significantly from the norm — both those with disabilities and gifted students","Only students who excel academically"],ans:2,
+    exp:"'Exceptional learners' is a broad term in special education covering students who differ significantly from the norm — including those with disabilities and gifted students."
+  },
+  {
+    word:"Hyperactivity",cat:"Special Ed | تربية خاصة",
+    ar:"فرط الحركة / فرط النشاط",
+    ex:"The book references Johnson's (2014) research on 'the cumulative effect of hyperactivity and peer relationships on reading comprehension.'",
+    q:"Research cited in the book links hyperactivity to negative effects on:",hi:"",
+    opts:["Mathematical ability only","Peer relationships and reading comprehension","Physical fitness","Art and music performance"],ans:1,
+    exp:"Johnson (2014), cited in the book, studied how hyperactivity cumulatively affects both peer relationships and reading comprehension."
+  },
+  {
+    word:"Processing Capacity",cat:"Psychology | علم النفس",
+    ar:"سعة المعالجة / الطاقة المعرفية",
+    ex:"The book explains that if word recognition is difficult, students use too much processing capacity on individual words, which interferes with comprehension.",
+    q:"When students use too much processing capacity on decoding, they:",hi:"",
+    opts:["Read faster","Understand less because fewer resources remain for comprehension","Improve their vocabulary","Write better"],ans:1,
+    exp:"Limited cognitive processing capacity means that spending too much effort on decoding leaves insufficient capacity for understanding the text's meaning."
+  },
+  {
+    word:"Visual Processing",cat:"Psychology | علم النفس",
+    ar:"المعالجة البصرية",
+    ex:"Visual processing is a cognitive skill that affects reading comprehension. Some students with learning disabilities have deficits in visual processing speed.",
+    q:"Visual processing as a cognitive skill affects:",hi:"",
+    opts:["Only artistic ability","A student's ability to comprehend written text","Only physical coordination","Only mathematical reasoning"],ans:1,
+    exp:"Visual processing — how efficiently the brain processes visual information — directly affects a student's ability to read and comprehend text."
+  },
+  {
+    word:"Work-life Balance",cat:"Academic | أكاديمي",
+    ar:"التوازن بين العمل والحياة",
+    ex:"The essay in the book discusses Reading town as offering a good 'work-life balance' — a common academic expression used in professional writing.",
+    q:"'Work-life balance' describes:",hi:"",
+    opts:["Only the amount of work you do","The balance between professional responsibilities and personal life","Only recreational activities","A type of work schedule"],ans:1,
+    exp:"Work-life balance refers to maintaining a healthy proportion between time spent on professional duties and personal/family life."
+  },
+  {
+    word:"Relocate",cat:"Academic | أكاديمي",
+    ar:"الانتقال / الهجرة إلى مكان آخر",
+    ex:"The essay states some people 'have relocated for personal reasons; perhaps they want to take up a new job opportunity.' This is a common B2-level academic verb.",
+    q:"'To relocate' means:",hi:"",
+    opts:["To return to your hometown","To move permanently to a different place","To change your job","To renovate your home"],ans:1,
+    exp:"'To relocate' means to move from one place and settle in another — often for work, education, or personal reasons."
+  },
+  {
+    word:"Prospect",cat:"Academic | أكاديمي",
+    ar:"التوقع / الآفاق / الفرص المستقبلية",
+    ex:"The essay mentions 'good employment prospects' as a reason people choose to live in Reading. 'Prospects' refers to future opportunities and possibilities.",
+    q:"'Employment prospects' refers to:",hi:"",
+    opts:["Current job titles","Past work experience","Future job opportunities and chances of success","The salary range"],ans:2,
+    exp:"'Prospects' means future possibilities or opportunities — 'employment prospects' means the likelihood of finding good work in the future."
+  },
+  {
+    word:"Accommodate",cat:"Academic | أكاديمي",
+    ar:"يستوعب / يُوفِّر المرافق / يلائم",
+    ex:"The essay says 'Accommodation is fairly easy to find.' In special education, 'accommodations' means adjustments made for students with disabilities.",
+    q:"In special education contexts, 'accommodation' means:",hi:"",
+    opts:["Providing food","A place to sleep","Adjustments or modifications to support students with disabilities","Giving extra homework"],ans:2,
+    exp:"In special education, 'accommodations' are changes in how a student learns or is assessed — helping them access the curriculum despite their disability."
+  },
+  {
+    word:"Reputation",cat:"Academic | أكاديمي",
+    ar:"السمعة",
+    ex:"The essay states the university 'has an excellent reputation' — meaning it is highly regarded by others for the quality of its work.",
+    q:"An institution with an excellent reputation is:",hi:"",
+    opts:["A very new institution","An institution that charges high fees","An institution widely regarded for its high quality","An institution with many students"],ans:2,
+    exp:"'Reputation' is what others think of an organisation or person based on past performance — 'excellent reputation' means it is highly respected."
+  },
+  {
+    word:"Logical Possibility",cat:"Grammar | قواعد",
+    ar:"الاحتمال المنطقي",
+    ex:"Modal verbs express logical possibility. 'Must' expresses the strongest certainty ('It must rain'), while 'might' expresses the least certainty.",
+    q:"Which modal verb expresses the WEAKEST logical possibility?",hi:"",
+    opts:["Must","Will","Should","Might"],ans:3,
+    exp:"'Might' expresses the lowest degree of certainty about a logical possibility. 'Must' expresses the highest certainty."
+  },
+  {
+    word:"Agent (Passive Voice)",cat:"Grammar | قواعد",
+    ar:"الفاعل الحقيقي (في المبني للمجهول)",
+    ex:"In the passive voice, the agent is the person who performs the action. It is introduced with 'by'. Example: 'The assessment was conducted by a specialist.'",
+    q:"In the passive sentence 'The report was written by the teacher', who is the agent?",hi:"",
+    opts:["The report","The writing","The teacher","The passive verb"],ans:2,
+    exp:"The agent in a passive sentence is the person who actually performed the action — here, 'the teacher', introduced by 'by'."
+  },
+  {
+    word:"Propositional Structure",cat:"Academic | أكاديمي",
+    ar:"البنية القضوية / المنطقية للنص",
+    ex:"The book states that one fundamental comprehension skill is the ability to recognise 'the literary devices or propositional structures used in a passage and determine its tone.'",
+    q:"Recognising propositional structures in a passage helps the reader:",hi:"",
+    opts:["Write faster","Identify the logical relationships between ideas and determine the text's tone","Memorise the passage word-for-word","Translate the text"],ans:1,
+    exp:"Propositional structures are the logical units of meaning in a text — understanding them helps readers grasp how ideas relate and determine the author's tone."
+  },
+  {
+    word:"Critical Text Analysis",cat:"Academic | أكاديمي",
+    ar:"التحليل النقدي للنص",
+    ex:"The book lists 'critical text analysis' as a strategy to improve reading comprehension — involving analysing intertextuality and distinguishing narration from actual events.",
+    q:"Critical text analysis involves:",hi:"",
+    opts:["Copying the text carefully","Reading the text only once","Analysing the text deeply — examining purpose, bias, and meaning beyond the surface","Focusing only on vocabulary"],ans:2,
+    exp:"Critical text analysis means examining a text deeply — analysing the author's purpose, point of view, intertextuality, and the distinction between events and their narration."
+  },
+  {
+    word:"Intertextuality",cat:"Academic | أكاديمي",
+    ar:"التناص / العلاقة بين النصوص",
+    ex:"The book mentions 'intertextuality' as part of critical text analysis — the way a text relates to, references, or builds on other texts.",
+    q:"Intertextuality refers to:",hi:"",
+    opts:["Reading many texts in one sitting","The relationship between a text and other texts it references or builds upon","Using a dictionary while reading","The length of a text"],ans:1,
+    exp:"Intertextuality is the way texts relate to, echo, quote, or build upon other texts — an advanced reading comprehension concept."
+  },
+  {
+    word:"Intentional Inflection",cat:"Academic | أكاديمي",
+    ar:"النبرة القصدية / التعبير عن النية في النص",
+    ex:"The book mentions understanding 'intentional inflections' — the way tone and intent affect meaning in a text, including assertions, questions, commands, and refusals.",
+    q:"Understanding intentional inflections in a text means understanding:",hi:"",
+    opts:["The grammar rules only","The tone and communicative intent behind the words (assertion, command, etc.)","Only the vocabulary used","The number of paragraphs"],ans:1,
+    exp:"Intentional inflections refer to how the speaker/writer's purpose and tone — whether asserting, questioning, commanding, or refusing — shapes meaning."
+  },
+  {
+    word:"Volitional (Will)",cat:"Grammar | قواعد",
+    ar:"الإرادي / التعبير عن الرغبة (will الإرادية)",
+    ex:"The book uses the term 'volitional will' — the use of 'will' to express a decision, promise, or desire at the moment of speaking, not just future prediction.",
+    q:"'Volitional will' expresses:",hi:"",
+    opts:["A scheduled timetable","A prediction about the future based on evidence","A willingness, promise, or decision made at the moment of speaking","An obligation"],ans:2,
+    exp:"'Volitional will' describes using 'will' to express a personal decision or promise made at the time of speaking: 'I'll help you!' (decided now)."
+  },
+  {
+    word:"Deep Reading",cat:"Academic | أكاديمي",
+    ar:"القراءة المعمّقة",
+    ex:"The book lists 'practicing deep reading' as a strategy for improving reading comprehension — as opposed to skimming or superficial reading.",
+    q:"'Deep reading' as a comprehension strategy means:",hi:"",
+    opts:["Reading very slowly all the time","Engaging thoroughly with a text — analysing, questioning, and connecting ideas","Reading only the titles and headings","Reading many texts quickly"],ans:1,
+    exp:"Deep reading involves active, critical engagement with a text — analysing meaning, questioning assumptions, and connecting ideas — rather than surface-level reading."
+  },
+];
+
+// ================================================================
+// BUILD ROADMAP
+// ================================================================
+const total = vocab.length;
+let correctMap = new Set();
+let finalCorrect = new Set();
+
+function buildRoadmap(){
+  const rm = document.getElementById('roadmap');
+  vocab.forEach((v,i)=>{
+    const cc = `c${i%10}`;
+    const st = document.createElement('div');
+    st.className='station';
+    st.innerHTML=`
+      <div class="s-inner">
+        <div class="dot"></div>
+        <div class="s-num">محطة ${i+1} من ${total}</div>
+        <div class="flip-wrap ${cc}" id="fl-${i}" onclick="doFlip(${i})">
+          <div class="flip-inner">
+            <div class="f-front">
+              <div class="word-cat">${v.cat}</div>
+              <div class="word-en">${v.word}</div>
+              <div class="flip-hint">👆 اضغطي لمشاهدة المعنى</div>
+            </div>
+            <div class="f-back">
+              <div class="word-ar">${v.ar}</div>
+              <div class="word-ex">${v.ex}</div>
+            </div>
+          </div>
+        </div>
+        <div class="mcq-box" id="mcq-${i}">
+          <div class="mcq-label">📝 اختار الإجابة الصحيحة</div>
+          <div class="mcq-q">${v.q}${v.hi?` <span class="hi">"${v.hi}"</span>`:''}</div>
+          <div class="opts" id="opts-${i}">
+            ${v.opts.map((o,j)=>`<button class="opt-btn" onclick="checkOpt(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+          </div>
+          <div class="feedback" id="fb-${i}"></div>
+        </div>
+      </div>`;
+    rm.appendChild(st);
+  });
+}
+
+function doFlip(i){ document.getElementById(`fl-${i}`).classList.toggle('flipped'); }
+
+const praise=['🌟 رائعة! استمري يا معلمة المستقبل!','✨ بطلة! هكذا تُبنى المعرفة!','🎉 ممتازة! كلمة جديدة في قاموسك!','💫 أحسنتِ! فخورون بكِ!','🌸 صحيح 100%! قوية جداً!','🏆 رائعة! إجابة مثالية!'];
+
+function checkOpt(i,j){
+  const fb=document.getElementById(`fb-${i}`);
+  const btns=document.querySelectorAll(`#opts-${i} .opt-btn`);
+  btns.forEach(b=>b.disabled=true);
+  const v=vocab[i];
+  if(j===v.ans){
+    btns[j].classList.add('correct');
+    fb.textContent=praise[Math.floor(Math.random()*praise.length)];
+    fb.className='feedback ok';
+    launchConfetti(btns[j]);
+    if(!correctMap.has(i)){correctMap.add(i);updateProg();}
+  } else {
+    btns[j].classList.add('wrong');
+    btns[v.ans].classList.add('correct');
+    fb.textContent=`❌ الإجابة الصحيحة: ${String.fromCharCode(65+v.ans)}. ${v.opts[v.ans]} — ${v.exp}`;
+    fb.className='feedback err';
+  }
+}
+
+function updateProg(){
+  const n=correctMap.size;
+  document.getElementById('cc').textContent=n;
+  const p=Math.round(n/total*100);
+  document.getElementById('ppct').textContent=p+'%';
+  document.getElementById('pfill').style.width=p+'%';
+}
+
+function launchConfetti(el){
+  const cols=['#FFB5C8','#C8B5FF','#B5FFD9','#FFD9B5','#B5E8FF','#FFFAB5','#FF8FA3'];
+  const r=el.getBoundingClientRect();
+  for(let k=0;k<16;k++){
+    const d=document.createElement('div');
+    d.className='confetti-piece';
+    d.style.cssText=`left:${r.left+Math.random()*r.width}px;top:${r.top+window.scrollY}px;background:${cols[Math.floor(Math.random()*cols.length)]};transform:rotate(${Math.random()*360}deg);animation-delay:${Math.random()*.25}s;animation-duration:${1+Math.random()*.7}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),2000);
+  }
+}
+
+// ================================================================
+// FINAL QUIZ
+// ================================================================
+function buildFinalQuiz(){
+  const grid=document.getElementById('fqgrid');
+  document.getElementById('ft').textContent=total;
+  vocab.forEach((v,i)=>{
+    const card=document.createElement('div');
+    card.className='fq-card';
+    card.innerHTML=`
+      <div class="fq-num">سؤال ${i+1} — ${v.word}</div>
+      <div class="fq-q">${v.q}${v.hi?` <span class="hi">"${v.hi}"</span>`:''}</div>
+      <div class="opts" id="fopts-${i}">
+        ${v.opts.map((o,j)=>`<button class="opt-btn" onclick="checkFinal(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="ffb-${i}"></div>`;
+    grid.appendChild(card);
+  });
+}
+
+function checkFinal(i,j){
+  const fb=document.getElementById(`ffb-${i}`);
+  const btns=document.querySelectorAll(`#fopts-${i} .opt-btn`);
+  btns.forEach(b=>b.disabled=true);
+  const v=vocab[i];
+  if(j===v.ans){
+    btns[j].classList.add('correct');
+    fb.textContent='✅ '+praise[Math.floor(Math.random()*praise.length)];
+    fb.className='feedback ok';
+    launchConfetti(btns[j]);
+    if(!finalCorrect.has(i)){finalCorrect.add(i);updateFinal();}
+  } else {
+    btns[j].classList.add('wrong');
+    btns[v.ans].classList.add('correct');
+    fb.textContent=`❌ الإجابة: ${String.fromCharCode(65+v.ans)}. ${v.opts[v.ans]}`;
+    fb.className='feedback err';
+  }
+}
+
+function updateFinal(){
+  const s=finalCorrect.size;
+  document.getElementById('fs').textContent=s;
+  const p=s/total;
+  let stars='';
+  if(p>=.9)stars='🌟🌟🌟🌟🌟 ممتازة!';
+  else if(p>=.7)stars='⭐⭐⭐⭐ جيد جداً!';
+  else if(p>=.5)stars='⭐⭐⭐ جيد، استمري!';
+  else stars='⭐⭐ راجعي الكلمات مجدداً';
+  document.getElementById('fstars').textContent=stars;
+}
+
+// ================================================================
+// SCROLL ANIMATION
+// ================================================================
+function observeAll(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+    });
+  },{threshold:.08});
+  document.querySelectorAll('.station,.fq-card').forEach(el=>obs.observe(el));
+}
+
+buildRoadmap();
+buildFinalQuiz();
+observeAll();
+</script>
+</body>
+</html>
